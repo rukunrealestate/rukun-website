@@ -132,6 +132,16 @@ export function categoryIntro(c: Category, lang: Locale, count: number) {
   return `Browse ${count} ${categoryTitle(c, lang, true)}${where} with Rukun Real Estate. Every listing is personally verified by our team, with real photos and clear pricing. Call or WhatsApp us to arrange a private viewing.`
 }
 
+// Guide articles that answer the questions people searching this category have (slugs from lib/blog)
+export function categoryGuides(c: Category): string[] {
+  if (c.tx === 'rent') {
+    return c.group === 'offices' || c.group === 'commercial'
+      ? ['renting-an-office-in-beirut', 'property-prices-in-lebanon']
+      : ['renting-an-apartment-in-beirut', 'achrafieh-or-metn', 'property-prices-in-lebanon']
+  }
+  return ['buying-property-in-lebanon', 'property-prices-in-lebanon', 'questions-before-buying-an-apartment']
+}
+
 // Every category that currently has listings (area pages need at least 2 so they are not thin)
 export function activeCategories(properties: Property[]) {
   const out: { category: Category; count: number }[] = []
