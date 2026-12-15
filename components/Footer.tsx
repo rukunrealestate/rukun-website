@@ -34,11 +34,11 @@ export default function Footer({ lang }: { lang: Locale }) {
             </div>
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">{t.footer.tagline}</p>
             <div className="flex gap-3 mt-6">
-                <a href="https://instagram.com/rukunrealestate" target="_blank" rel="noopener noreferrer"
+                <a href="https://www.instagram.com/rukun.lb_by_mirna/" target="_blank" rel="noopener noreferrer"
                 className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-gray-400 hover:border-brand-gold hover:text-brand-gold transition-colors text-xs font-bold">
                 IG
               </a>
-              <a href="https://facebook.com/rukunrealestate" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.facebook.com/profile.php?id=61583621370479" target="_blank" rel="noopener noreferrer"
                 className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-gray-400 hover:border-brand-gold hover:text-brand-gold transition-colors text-xs font-bold">
                 FB
               </a>

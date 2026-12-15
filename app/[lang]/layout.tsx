@@ -84,8 +84,9 @@ const agencySchema = {
     closes: '19:00',
   },
   sameAs: [
-    'https://instagram.com/rukunrealestate',
-    'https://facebook.com/rukunrealestate',
+    'https://www.instagram.com/rukun.lb_by_mirna/',
+    'https://www.facebook.com/profile.php?id=61583621370479',
+    'https://www.tiktok.com/@rukun.lb.by.mirna',
   ],
 }
 
