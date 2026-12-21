@@ -6,7 +6,8 @@ import PropertyCard from '@/components/PropertyCard'
 import CategoryLinks from '@/components/CategoryLinks'
 import { getProperties, SITE_URL } from '@/lib/properties'
 import { getDictionary, localePath, type Locale } from '@/lib/i18n'
-import { categoryTitle, categoryIntro, matchesCategory, type Category } from '@/lib/categories'
+import { categoryTitle, categoryIntro, categoryGuides, matchesCategory, type Category } from '@/lib/categories'
+import { getArticle } from '@/lib/blog'
 import { categoryFaq } from '@/lib/faq'
 import { areaGuides } from '@/lib/areaGuides'
 import Faq from '@/components/Faq'
@@ -21,6 +22,7 @@ export default async function CategoryPage({ lang, category }: { lang: Locale; c
   const all = await getProperties()
   const properties = all.filter((p) => matchesCategory(p, category))
   const title = categoryTitle(category, lang)
+  const guides = categoryGuides(category).map(getArticle).filter((a) => a !== undefined)
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -72,6 +74,21 @@ export default async function CategoryPage({ lang, category }: { lang: Locale; c
           <AlertForm t={dict.leads} tf={dict.filters} lang={lang} {...selectOptions(lang)}
             initial={{ tx: category.tx, type: category.group ? GROUP_TO_TYPE[category.group] : '', area: category.area }} />
           <Faq items={categoryFaq(category, properties, lang)} title={dict.faqTitle} />
+          {guides.length > 0 && (
+            <section className="mb-16">
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-white mb-6">{dict.blog.eyebrow}</h2>
+              <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {guides.map((a) => (
+                  <li key={a.slug}>
+                    <Link href={localePath(lang, `/blog/${a.slug}`)} className="block h-full rounded-xl border border-white/5 bg-white/3 hover:border-brand-gold/30 transition-colors p-5">
+                      <span className="block text-white font-medium mb-2">{a.text[lang].title}</span>
+                      <span className="text-sm text-brand-gold">{dict.blog.readMore} <ArrowRight size={14} className="inline rtl:rotate-180" /></span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <CategoryLinks properties={all} lang={lang} title={t.related} exclude={category.slug} />
         </div>
       </div>
