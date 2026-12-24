@@ -49,7 +49,7 @@ export default function OwnerForm({ t, lang, typeOptions }: { t: Dictionary['lea
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      <h2 className="font-heading text-2xl font-semibold text-white mb-2">{t.ownerFormTitle}</h2>
+      <h2 className="font-heading text-lg font-semibold text-white mb-2">{t.ownerFormTitle}</h2>
       <div className="grid grid-cols-2 gap-2">
         {[{ v: 'sale', l: t.sell }, { v: 'rent', l: t.rentOut }].map((o) => (
           <button key={o.v} type="button" onClick={() => set('transaction', o.v)}

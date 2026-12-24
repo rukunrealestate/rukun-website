@@ -4,10 +4,10 @@ import Link from 'next/link'
 import Faq from '@/components/Faq'
 import { Languages, ShieldCheck, FileSignature, Phone, BookOpen } from 'lucide-react'
 import OwnerForm from '@/components/leads/OwnerForm'
-import WhatsAppIcon from '@/components/leads/WhatsAppIcon'
+import OwnerWhatsApp from '@/components/leads/OwnerWhatsApp'
 import { getDictionary, localePath, type Locale } from '@/lib/i18n'
 import { selectOptions } from '@/lib/options'
-import { whatsappLink, PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact'
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact'
 import { getProperties, SITE_URL } from '@/lib/properties'
 import { areaGuides, areaGuideKeys } from '@/lib/areaGuides'
 import { areaAt, inArea } from '@/lib/categories'
@@ -67,18 +67,18 @@ export default async function OwnerPage({ lang, area }: { lang: Locale; area?: s
               })}
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] text-white font-semibold px-5 py-3 rounded-xl text-sm">
-                <WhatsAppIcon size={17} /> {t.whatsapp}
-              </a>
               <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center gap-2 border border-white/10 hover:border-brand-gold/40 text-white font-semibold px-5 py-3 rounded-xl text-sm">
                 <Phone size={16} /> <span dir="ltr">{PHONE_DISPLAY}</span>
               </a>
             </div>
           </div>
 
-          {/* Form */}
+          {/* WhatsApp first, form as a backup */}
           <div className="bg-white/3 border border-white/5 rounded-3xl p-8 h-fit">
+            <OwnerWhatsApp t={t} at={at} area={area} />
+            <div className="flex items-center gap-3 my-8 text-xs uppercase tracking-widest text-gray-500">
+              <span className="h-px flex-1 bg-white/10" />{t.ownerFormOr}<span className="h-px flex-1 bg-white/10" />
+            </div>
             <OwnerForm t={t} lang={lang} typeOptions={typeOptions} />
           </div>
         </div>
